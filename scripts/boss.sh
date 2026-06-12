@@ -7,6 +7,9 @@
 #   boss.sh info    "제목" "본문"   # 정보 공유
 #   boss.sh todo    "제목" "본문"   # 보스만 할 수 있는 일 등록 → 했음/거절
 #
+# 컨벤션: 작업을 인수하면 인수자가 즉시 접수 등록 —
+#   boss.sh info "수주: <작업명>" "발주: <누구>. 산출물: <뭘>"
+#
 # 설정 (환경변수):
 #   OPSROOM_URL  — 옵스룸 주소 (예: https://opsroom.example.workers.dev)
 #   OPS_TOKEN    — 에이전트 Bearer 토큰
