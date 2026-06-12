@@ -1,0 +1,24 @@
+# wrangler.toml로 복사 후 값 채우기
+name = "opsroom"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# 커스텀 도메인 쓸 경우 (선택)
+# routes = [{ pattern = "boss.example.com", custom_domain = true }]
+workers_dev = true
+
+[[d1_databases]]
+binding = "ops"
+database_name = "ops"
+database_id = "<wrangler d1 create ops 로 발급받은 ID>"
+
+[vars]
+# 브릿지(/ops/inject) 주소 — Cloudflare Tunnel 등으로 노출한 로컬 브릿지
+BRIDGE_URL = "https://bridge.example.com/ops/inject"
+# 에이전트 목록 — key: tmux 창 이름, value: 대시보드 표시명
+AGENTS_JSON = '{"dev":"개발","writer":"작가","research":"리서치","ops":"운영"}'
+
+# 시크릿 3종은 [vars]가 아니라 secret으로:
+#   wrangler secret put ADMIN_KEY      # 보스 웹 로그인 키
+#   wrangler secret put OPS_TOKEN      # 에이전트 보고용 Bearer 토큰
+#   wrangler secret put BRIDGE_SECRET  # 브릿지 X-Bridge-Secret 헤더 값
